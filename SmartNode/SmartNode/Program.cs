@@ -14,7 +14,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using VDS.RDF;
 using VDS.RDF.Parsing;
-using VDS.RDF.Storage;
 
 [assembly: InternalsVisibleTo("TestProject")]
 

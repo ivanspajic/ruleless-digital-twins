@@ -9,30 +9,33 @@ namespace Logic.Utilities
 {
     internal static class CsvUtils
     {
+        private const string FileName = "log.csv";
+
         public static void WritePropertyStatesToCsv(string directoryPath,
             int roundNumber,
             IDictionary<string, ConfigurableParameter> configurableParameterKeyValuePairs,
-            IDictionary<string, Property> propertyKeyValuePairs)
+            IDictionary<string, Property> propertyKeyValuePairs,
+            IEnumerable<Models.OntologicalModels.Action> simulationActions,
+            params (string Name, object Value)[] nameValueTuples)
         {
+            var tupleCollection = new List<(string, object)>();
+
+            // Handle Properties.
             foreach (var propertyKeyValuePair in propertyKeyValuePairs)
             {
                 var simpleName = MapekUtilities.GetSimpleName(propertyKeyValuePair.Key);
-                var filepath = Path.Combine(directoryPath, simpleName + ".csv");
-                WritePropertyState(filepath, roundNumber, simpleName, propertyKeyValuePair.Value.Value);
+                tupleCollection.Add((simpleName, propertyKeyValuePair.Value.Value));
             }
 
+            // Handle ConfigurableParameters.
             foreach (var configurableParameterKeyValuePair in configurableParameterKeyValuePairs)
             {
                 var simpleName = MapekUtilities.GetSimpleName(configurableParameterKeyValuePair.Key);
-                var filepath = Path.Combine(directoryPath, simpleName + ".csv");
-                WritePropertyState(filepath, roundNumber, simpleName, configurableParameterKeyValuePair.Value.Value);
+                tupleCollection.Add((simpleName, configurableParameterKeyValuePair.Value.Value));
             }
-        }
 
-        public static void WriteActuatorStatesToCsv(string directoryPath, int roundNumber, Simulation simulation) {
-            var actuatorConfigurableParameterValues = new Dictionary<string, List<object>>();
-
-            foreach (var action in simulation.Actions) {
+            // Handle Actuators.
+            foreach (var action in simulationActions) {
                 string simpleName;
                 object newStateOrValue;
                 if (action is ActuationAction actuationAction) {
@@ -44,61 +47,38 @@ namespace Logic.Utilities
                     newStateOrValue = reconfigurationAction.NewParameterValue;
                 }
 
-                if (actuatorConfigurableParameterValues.TryGetValue(simpleName, out List<object>? value)) {
-                    value.Add(newStateOrValue);
-                } else {
-                    actuatorConfigurableParameterValues.Add(simpleName, new List<object> {
-                        newStateOrValue
-                    });
-                }
+                tupleCollection.Add(new(simpleName, newStateOrValue));
             }
 
-            CsvWriter csvWriter;
-
-            foreach (var keyValuePair in actuatorConfigurableParameterValues) {
-                var filepath = Path.Combine(directoryPath, keyValuePair.Key + ".csv");
-
-                if (!File.Exists(filepath)) {
-                    csvWriter = GetCsvWriterFromFileMode(filepath, FileMode.Create);
-
-                    csvWriter.WriteField("RoundNumber");
-                    
-                    foreach (var actuatorState in keyValuePair.Value) { 
-                        csvWriter.WriteField(keyValuePair.Key);
-                    }
-                } else {
-                    csvWriter = GetCsvWriterFromFileMode(filepath, FileMode.Append);
-                }
-
-                csvWriter.NextRecord();
-
-                csvWriter.WriteField(roundNumber);
-
-                for (var i = 0; i < keyValuePair.Value.Count; i++) {
-                    csvWriter.WriteField(keyValuePair.Value[i]);
-                }
-
-                csvWriter.Flush();
-                csvWriter.Dispose();
+            // Handle custom properties and values.
+            foreach (var nameValueTuple in nameValueTuples) {
+                tupleCollection.Add(nameValueTuple);
             }
+
+            WritePropertyState(Path.Combine(directoryPath, FileName), roundNumber, tupleCollection);
         }
 
-        public static void WritePropertyState(string filepath, int roundNumber, string propertyName, object propertyValue) {
+        private static void WritePropertyState(string filepath, int roundNumber, IEnumerable<(string PropertyName, object PropertyValue)> tupleCollection) {
             CsvWriter csvWriter;
 
             if (!File.Exists(filepath)) {
                 csvWriter = GetCsvWriterFromFileMode(filepath, FileMode.Create);
 
                 csvWriter.WriteField("RoundNumber");
-                csvWriter.WriteField(propertyName);
+
+                foreach (var tuple in tupleCollection) {
+                    csvWriter.WriteField(tuple.PropertyName);
+                }
             } else {
                 csvWriter = GetCsvWriterFromFileMode(filepath, FileMode.Append);
             }
 
             csvWriter.NextRecord();
 
-            csvWriter.WriteField(roundNumber);
-            csvWriter.WriteField(propertyValue);
+            foreach (var tuple in tupleCollection) {
+                csvWriter.WriteField(roundNumber);
+                csvWriter.WriteField(tuple.PropertyValue);
+            }
 
             csvWriter.Flush();
             csvWriter.Dispose();

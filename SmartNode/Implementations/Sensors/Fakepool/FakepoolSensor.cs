@@ -25,7 +25,7 @@ namespace Implementations.Sensors.Fakepool {
         public int _duration = 900; // TODO: Duration of a tick in the model (15 mins), should eventually come from model.
         private int _step = 900; // "Width" of one row in the CSV.
 
-        public FakepoolSensor(string sensorName, string procedureName) {
+        public FakepoolSensor(string sensorName, string procedureName, string snapshotName) {
             SensorName = sensorName;
             ProcedureName = procedureName;
             var config = new CsvConfiguration(CultureInfo.InvariantCulture) {
@@ -33,7 +33,7 @@ namespace Implementations.Sensors.Fakepool {
                 Delimiter = "\t",
             };
             var rootDirectory = Directory.GetParent(Assembly.GetExecutingAssembly().Location)!.FullName;
-            var path = Path.Combine(rootDirectory, "Sensors", "Fakepool", "fakepool.tsv");
+            var path = Path.Combine(rootDirectory, "Sensors", "Fakepool", snapshotName);
             using (var reader = new StreamReader(path))
             using (var csv = new CsvReader(reader, config))
             {

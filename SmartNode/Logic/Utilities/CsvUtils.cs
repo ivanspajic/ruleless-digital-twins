@@ -1,7 +1,6 @@
 ﻿using CsvHelper;
 using CsvHelper.Configuration;
 using Logic.Mapek;
-using Logic.Models.MapekModels;
 using Logic.Models.OntologicalModels;
 using System.Globalization;
 
@@ -55,7 +54,11 @@ namespace Logic.Utilities
                 tupleCollection.Add(nameValueTuple);
             }
 
-            WritePropertyState(Path.Combine(directoryPath, FileName), roundNumber, tupleCollection);
+            // Ensure the tuple collection is always ordered alphabetically by key. This helps us avoid introducing state to this class while preserving logging
+            // property order in the .csv file! :)
+            var orderedTupleCollection = tupleCollection.OrderBy(item => item.Item1, StringComparer.OrdinalIgnoreCase);
+
+            WritePropertyState(Path.Combine(directoryPath, FileName), roundNumber, orderedTupleCollection);
         }
 
         private static void WritePropertyState(string filepath, int roundNumber, IEnumerable<(string PropertyName, object PropertyValue)> tupleCollection) {
@@ -75,8 +78,8 @@ namespace Logic.Utilities
 
             csvWriter.NextRecord();
 
+            csvWriter.WriteField(roundNumber);
             foreach (var tuple in tupleCollection) {
-                csvWriter.WriteField(roundNumber);
                 csvWriter.WriteField(tuple.PropertyValue);
             }
 

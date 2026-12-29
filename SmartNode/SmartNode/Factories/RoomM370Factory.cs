@@ -6,27 +6,29 @@ using Implementations.SimulatedTwinningTargets;
 using Implementations.SoftwareComponents;
 using Logic.FactoryInterface;
 using Logic.TTComponentInterfaces;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace SmartNode.Factories {
     public class RoomM370Factory : AbstractFactory, IFactory {
         private static DummyRoomM370? _dummyRoomM370;
+        private static FactoryConfiguration? _factoryConfiguration;
 
         public RoomM370Factory(IServiceProvider serviceProvider) : this(Wrapper(serviceProvider)) { }
 
         private RoomM370Factory(Wrapped w) : base(w.ServiceProvider) { }
 
+        // Make sure that we always have the TT initialised.
+        // Inspired by https://stackoverflow.com/q/12051/60462.
         private static Wrapped Wrapper(IServiceProvider serviceProvider) {
-            // Make sure that we always have the Incubator initialised.
-            // Inspired by https://stackoverflow.com/q/12051/60462
-            EnsureDummyRoomM370Instance(serviceProvider);
+            // This should probably just have the TT registered as a service in the service provider.
+            _factoryConfiguration = serviceProvider.GetRequiredService<FactoryConfiguration>();
+            _dummyRoomM370 ??= new DummyRoomM370(serviceProvider, _factoryConfiguration.RoomM370Seed);
             return new Wrapped(serviceProvider);
         }
 
         private readonly record struct Wrapped(IServiceProvider ServiceProvider);
 
         protected override IDictionary<string, IActuator> MakeActuatorMap(IServiceProvider serviceProvider) {
-            EnsureDummyRoomM370Instance(serviceProvider);
-
             return new Dictionary<string, IActuator> {
                 {
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#Heater",
@@ -48,8 +50,6 @@ namespace SmartNode.Factories {
         }
 
         protected override IDictionary<string, IConfigurableParameter> MakeConfigurableParameterMap(IServiceProvider serviceProvider) {
-            EnsureDummyRoomM370Instance(serviceProvider);
-
             return new Dictionary<string, IConfigurableParameter> {
                 {
                 "http://www.semanticweb.org/ispa/ontologies/2025/instance-model-2/BucketSize",
@@ -63,8 +63,6 @@ namespace SmartNode.Factories {
         }
 
         protected override IDictionary<(string, string), ISensor> MakeSensorMap(IServiceProvider serviceProvider) {
-            EnsureDummyRoomM370Instance(serviceProvider);
-
             return new Dictionary<(string, string), ISensor>() {
                 {
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#SoftSensor1",
@@ -162,13 +160,15 @@ namespace SmartNode.Factories {
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#Fakepool",
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#FakepoolProcedure"),
                     new FakepoolSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#Fakepool",
-                        "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#FakepoolProcedure")
+                        "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#FakepoolProcedure",
+                        _factoryConfiguration.RoomM370Snapshot)
                 },
                 { // [VS] Forked model-hack
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PriceSensor",
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PriceProcedure"),
                     new FakepoolSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PriceSensor",
-                        "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PriceProcedure")
+                        "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PriceProcedure",
+                        _factoryConfiguration.RoomM370Snapshot)
 
                 },
                 {
@@ -210,10 +210,6 @@ namespace SmartNode.Factories {
                         0)
                 }
             };
-        }
-
-        private static void EnsureDummyRoomM370Instance(IServiceProvider serviceProvider) {
-            _dummyRoomM370 ??= new DummyRoomM370(serviceProvider);
         }
     }
 }

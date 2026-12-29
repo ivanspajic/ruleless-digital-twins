@@ -92,6 +92,8 @@ namespace SmartNode
             // Register a factory to allow for dynamic constructor argument passing through DI.
             builder.Services.AddSingleton<IMongoClient, MongoClient>(serviceProvider => new MongoClient(databaseSettings!.ConnectionString));
             builder.Services.AddSingleton<ICaseRepository, CaseRepository>(serviceProvider => new CaseRepository(serviceProvider));
+            // Make a default factory configuration here since one can't be registered inside the if statements below.
+            builder.Services.AddSingleton(new FactoryConfiguration());
             builder.Services.AddSingleton<IFactory>(serviceProvider => {
                 // TODO: if we have many more of these, it would be nicer putting them in a dictionary.
                 if (coordinatorSettings!.Environment.Equals("roomM370")) {

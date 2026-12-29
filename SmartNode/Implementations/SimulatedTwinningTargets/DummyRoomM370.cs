@@ -8,7 +8,6 @@ using static Femyou.IModel;
 namespace Implementations.SimulatedTwinningTargets
 {
     public class DummyRoomM370 {
-        private const int Seed = 10111000;
         private const string FmuModelName = "roomM370.fmu";
         private const string FmuInstanceName = "DummyRoomM370";
         private const string RoomTemperatureParameterName = "RoomTemperature";
@@ -19,10 +18,10 @@ namespace Implementations.SimulatedTwinningTargets
         private const string DehumidifierParameterName = "Dehumidifier";
         private const int CycleDurationSeconds = 900;
         private const int SimulationFidelitySeconds = 100;
-
-        private readonly Random _randomGenerator = new(Seed);
+        
         private readonly Stopwatch _stopwatch = Stopwatch.StartNew();
         private readonly string _fmuModelFullFilepath;
+        private readonly Random _randomGenerator;
 
         private double _roomTemperature = 17.7;
         private double _roomHumidity = 10.2;
@@ -44,8 +43,9 @@ namespace Implementations.SimulatedTwinningTargets
         private IModel? _fmuModel;
         private IInstance? _fmuInstance;
 
-        public DummyRoomM370(IServiceProvider serviceProvider){
+        public DummyRoomM370(IServiceProvider serviceProvider, int seed){
             _fmuModelFullFilepath = Path.GetFullPath(Path.Combine(serviceProvider.GetRequiredService<FilepathArguments>().FmuDirectory, FmuModelName));
+            _randomGenerator = new(seed);
         }
 
         // Used for Sensor access.

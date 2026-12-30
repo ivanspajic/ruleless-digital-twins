@@ -2,10 +2,13 @@ model roomM370
   input Integer Heater(start = 0);
   input Integer FloorHeating(start = 0);
   input Integer Dehumidifier(start = 0);
+  output Real TimeInRange(start = 0, unit = "s");
   Real RoomTemperature;
   Real RoomHumidity;
   Real EnergyConsumption;
   constant Integer slowdownValue = 1000;
+  constant Real RoomTemperatureLowerLimit = 18.0;
+  constant Real RoomTemperatureUpperLimit = 22.0;
   
   //// Used for testing with CLI tools since they complain they can't initialize with non input/parameter variables.
   //input Real RoomTemperatureInitial(start = 20);
@@ -68,6 +71,7 @@ equation
   der(RoomTemperature) = (GetRoomTemperatureLimit(Heater, FloorHeating) - RoomTemperature) / slowdownValue;
   der(RoomHumidity) = (GetRoomHumidityLimit(Dehumidifier) - RoomHumidity) / slowdownValue;
   der(EnergyConsumption) = GetEnergyConsumptionRate(Heater, FloorHeating, Dehumidifier);
+  der(TimeInRange) = if RoomTemperature >= RoomTemperatureLowerLimit and RoomTemperature <= RoomTemperatureUpperLimit then 1 else 0;
   
 annotation(
     experiment(StartTime = 0, StopTime = 8000, Tolerance = 1e-06, Interval = 1));

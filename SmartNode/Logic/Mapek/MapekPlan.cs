@@ -751,7 +751,7 @@ namespace Logic.Mapek
                     propertyCacheCopy.Properties[propertyName].Value = value;
                 }
             }
-            _logger.LogInformation("New values:\n{vals}", logMsg);   
+            _logger.LogInformation("New values:\n{vals}", logMsg);
         }
 
         public virtual IEnumerable<SimulationPath> GetOptimalSimulationPath(Cache cache, IEnumerable<SimulationPath> simulationPaths)

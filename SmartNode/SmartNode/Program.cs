@@ -90,7 +90,16 @@ namespace SmartNode
             builder.Services.AddSingleton(coordinatorSettings!);
             builder.Services.AddSingleton(databaseSettings!);
             // Register a factory to allow for dynamic constructor argument passing through DI.
-            builder.Services.AddSingleton<IMongoClient, MongoClient>(serviceProvider => new MongoClient(databaseSettings!.ConnectionString));
+            builder.Services.AddSingleton<IMongoClient, MongoClient>(serviceProvider => {
+                var client = new MongoClient(databaseSettings!.ConnectionString);
+                var database = client.GetDatabase(databaseSettings.DatabaseName);
+
+                // Commented out since this might not be our preferred default behavior.
+                //database.DropCollection(databaseSettings.CollectionName);
+                //client.DropDatabase(databaseSettings.DatabaseName);
+
+                return client;
+            });
             builder.Services.AddSingleton<ICaseRepository, CaseRepository>(serviceProvider => new CaseRepository(serviceProvider));
             // Make a default factory configuration here since one can't be registered inside the if statements below.
             builder.Services.AddSingleton(new FactoryConfiguration());

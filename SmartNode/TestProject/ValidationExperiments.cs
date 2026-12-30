@@ -73,235 +73,417 @@ namespace TestProject {
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_BangBang_30_Cycles(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-bang-bang-30-cycles.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {    
+                var configurationFile = "appsettings-bang-bang-30-cycles.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_1_5(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-1.5.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-1.5.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_10(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-10.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-10.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_1_Ahead_250_Cycles_Cb_On_Fuzziness_1_5(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-1-ahead-250-cycles-cb-on-fuzziness-1.5.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-1-ahead-250-cycles-cb-on-fuzziness-1.5.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_1_Ahead_250_Cycles_Cb_On_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-1-ahead-250-cycles-cb-on-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-1-ahead-250-cycles-cb-on-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_1_Ahead_250_Cycles_Cb_On_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-1-ahead-250-cycles-cb-on-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-1-ahead-250-cycles-cb-on-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_1_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-1-ahead-30-cycles-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-1-ahead-30-cycles-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_1_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-1-ahead-30-cycles-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-1-ahead-30-cycles-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_2_Ahead_100_Cycles_Cb_On_Fuzziness_1_5(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-1.5.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-1.5.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_2_Ahead_100_Cycles_Cb_On_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_2_Ahead_100_Cycles_Cb_On_Fuzziness_10(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-10.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-10.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_2_Ahead_100_Cycles_Cb_On_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_2_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-2-ahead-30-cycles-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-2-ahead-30-cycles-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_2_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-2-ahead-30-cycles-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-2-ahead-30-cycles-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_3_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-3-ahead-30-cycles-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-3-ahead-30-cycles-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_3_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-3-ahead-30-cycles-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-3-ahead-30-cycles-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_4_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-4-ahead-30-cycles-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-4-ahead-30-cycles-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Core_4_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-core-4-ahead-30-cycles-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-core-4-ahead-30-cycles-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Reactive_1_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-reactive-1-ahead-30-cycles-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-reactive-1-ahead-30-cycles-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Reactive_1_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-reactive-1-ahead-30-cycles-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-reactive-1-ahead-30-cycles-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Reactive_2_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-reactive-2-ahead-30-cycles-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-reactive-2-ahead-30-cycles-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Reactive_2_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-reactive-2-ahead-30-cycles-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-reactive-2-ahead-30-cycles-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }   
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Reactive_3_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-reactive-3-ahead-30-cycles-fuzziness-1.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-reactive-3-ahead-30-cycles-fuzziness-1.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         [Theory(Explicit = true)]
         [ClassData(typeof(ValidationExperimentData))]
         public async Task Run_Ruleless_Reactive_3_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
-            var configurationFile = "appsettings-ruleless-reactive-3-ahead-30-cycles-fuzziness-2.json";
-            var manager = SetupAndGetManager(configurationFile);
+            try {
+                var configurationFile = "appsettings-ruleless-reactive-3-ahead-30-cycles-fuzziness-2.json";
+                var manager = SetupAndGetManager(configurationFile);
 
-            await manager.StartLoop();
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
         }
 
         // TODO: add 4-ahead reactive mode here.
@@ -347,7 +529,15 @@ namespace TestProject {
             builder.Services.AddSingleton(coordinatorSettings!);
             builder.Services.AddSingleton(databaseSettings!);
             // Register a factory to allow for dynamic constructor argument passing through DI.
-            builder.Services.AddSingleton<IMongoClient, MongoClient>(serviceProvider => new MongoClient(databaseSettings!.ConnectionString));
+            builder.Services.AddSingleton<IMongoClient, MongoClient>(serviceProvider => {
+                var client = new MongoClient(databaseSettings!.ConnectionString);
+                var database = client.GetDatabase(databaseSettings.DatabaseName);
+
+                database.DropCollection(databaseSettings.CollectionName);
+                client.DropDatabase(databaseSettings.DatabaseName);
+
+                return client;
+            });
             builder.Services.AddSingleton<ICaseRepository, CaseRepository>(serviceProvider => new CaseRepository(serviceProvider));
             // Make a default factory configuration here since one can't be registered inside the if statements below.
             builder.Services.AddSingleton(new FactoryConfiguration());

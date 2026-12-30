@@ -111,7 +111,11 @@ namespace Logic.Mapek {
                         simulationToExecute.Actions,
                         ("BufferedDecisionUsed", _bufferedDecisionUsed),
                         ("Matching_Case_Found", _caseHit),
-                        ("Cycle_Duration_(ms)", cycleDurationStopwatch.ElapsedMilliseconds));
+                        ("Cycle_Duration_(ms)", cycleDurationStopwatch.ElapsedMilliseconds),
+                        // We have to manually ask for TimeInRange since, by default, we log the observed property values from the beginning of a cycle together with the actions of a simulation.
+                        // Since nothing observes TimeInRange in the Monitor phase, its value is 0. The simulation, however, has the true value after its run, so we look for it in the simulation's
+                        // own cache.
+                        ("TimeInRange_(actual)", simulationToExecute.PropertyCache.Properties["http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRange"].Value));
 
                     //var serializedSimulationTree = JsonConvert.SerializeObject(currentSimulationTree.SerializableSimulationTreeNode);
                     //File.WriteAllText(Path.Combine(_filepathArguments.DataDirectory, SimulationTreeFilename), serializedSimulationTree);

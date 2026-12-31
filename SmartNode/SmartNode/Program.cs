@@ -92,7 +92,7 @@ namespace SmartNode
             // Register a factory to allow for dynamic constructor argument passing through DI.
             builder.Services.AddSingleton<IMongoClient, MongoClient>(serviceProvider => {
                 var client = new MongoClient(databaseSettings!.ConnectionString);
-                var database = client.GetDatabase(databaseSettings.DatabaseName);
+                //var database = client.GetDatabase(databaseSettings.DatabaseName);
 
                 // Commented out since this might not be our preferred default behavior.
                 //database.DropCollection(databaseSettings.CollectionName);

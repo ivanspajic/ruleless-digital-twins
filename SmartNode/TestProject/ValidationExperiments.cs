@@ -75,7 +75,9 @@ namespace TestProject {
         public async Task Run_BangBang_30_Cycles(string snapshotFilename, int seed) {
             try {    
                 var configurationFile = "appsettings-bang-bang-30-cycles.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -91,7 +93,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_1_5(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-1.5.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -107,7 +111,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -123,7 +129,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_10(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-10.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -139,7 +147,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-1-ahead-100-cycles-cb-on-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -155,7 +165,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_1_Ahead_250_Cycles_Cb_On_Fuzziness_1_5(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-1-ahead-250-cycles-cb-on-fuzziness-1.5.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -171,7 +183,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_1_Ahead_250_Cycles_Cb_On_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-1-ahead-250-cycles-cb-on-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -187,7 +201,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_1_Ahead_250_Cycles_Cb_On_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-1-ahead-250-cycles-cb-on-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -203,7 +219,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_1_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-1-ahead-30-cycles-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -219,7 +237,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_1_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-1-ahead-30-cycles-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -235,7 +255,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_2_Ahead_100_Cycles_Cb_On_Fuzziness_1_5(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-1.5.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -251,7 +273,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_2_Ahead_100_Cycles_Cb_On_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -267,7 +291,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_2_Ahead_100_Cycles_Cb_On_Fuzziness_10(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-10.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -283,7 +309,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_2_Ahead_100_Cycles_Cb_On_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-2-ahead-100-cycles-cb-on-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -299,7 +327,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_2_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-2-ahead-30-cycles-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -315,7 +345,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_2_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-2-ahead-30-cycles-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -331,7 +363,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_3_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-3-ahead-30-cycles-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -347,7 +381,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_3_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-3-ahead-30-cycles-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -363,7 +399,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_4_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-4-ahead-30-cycles-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -379,7 +417,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Core_4_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-core-4-ahead-30-cycles-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -395,7 +435,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Reactive_1_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-reactive-1-ahead-30-cycles-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -411,7 +453,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Reactive_1_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-reactive-1-ahead-30-cycles-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -427,7 +471,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Reactive_2_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-reactive-2-ahead-30-cycles-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -443,7 +489,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Reactive_2_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-reactive-2-ahead-30-cycles-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -459,7 +507,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Reactive_3_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-reactive-3-ahead-30-cycles-fuzziness-1.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -475,7 +525,9 @@ namespace TestProject {
         public async Task Run_Ruleless_Reactive_3_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
             try {
                 var configurationFile = "appsettings-ruleless-reactive-3-ahead-30-cycles-fuzziness-2.json";
-                var manager = SetupAndGetManager(configurationFile);
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
 
                 await manager.StartLoop();
             } catch (Exception exception) {
@@ -488,7 +540,7 @@ namespace TestProject {
 
         // TODO: add 4-ahead reactive mode here.
 
-        private IMapekManager SetupAndGetManager(string configurationFile) {
+        private IHost SetupAndGetHost(string configurationFile) {
             var appSettings = Path.Combine("Properties", configurationFile);
             var builder = Host.CreateApplicationBuilder();
             builder.Configuration.AddJsonFile(appSettings);
@@ -562,10 +614,7 @@ namespace TestProject {
             builder.Services.AddSingleton<IMapekKnowledge, MapekKnowledge>(serviceProvider => new MapekKnowledge(serviceProvider));
             builder.Services.AddSingleton<IMapekManager, MapekManager>(serviceprovider => new MapekManager(serviceprovider));
 
-            using var host = builder.Build();
-
-            // Return an instance of the MAPE-K manager.
-            return host.Services.GetRequiredService<IMapekManager>();
+            return builder.Build();
         }
     }
 }

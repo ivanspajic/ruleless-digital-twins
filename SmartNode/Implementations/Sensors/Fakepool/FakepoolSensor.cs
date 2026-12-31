@@ -46,9 +46,12 @@ namespace Implementations.Sensors.Fakepool {
         {
             // TODO: find a better way to differentiate between input parameters. Consider using Properties instead.
             Debug.Assert(inputProperties.Count() == 1);
-            var dataIndex = (int)inputProperties[0] * _duration / _step;
+            // We minus by 1 to account for the energy consumption discrepancy. Simulations are still correct because MapekPlan adds 1 to the current cycle number
+            // to get the true price per energy estimates.
+            var dataIndex = (int)inputProperties[0] * _duration / _step - 1;
 
-            if (dataIndex == 0) {
+            // Handle the special case of being the first cycle with the discrepancy offset.
+            if (dataIndex == -1) {
                 return 0.0;
             }
 

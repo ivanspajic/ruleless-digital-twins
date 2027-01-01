@@ -67,21 +67,21 @@ namespace SmartNode.Factories {
                 {
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#SoftSensor1",
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#SoftSensor1Algorithm"),
-                    new DummyTemperatureSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#SoftSensor1Algorithm",
+                    new TemperatureSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#SoftSensor1Algorithm",
                         "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#SoftSensor1",
                         _dummyRoomM370)
                 },
                 {
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor2",
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor2Procedure"),
-                    new DummyTemperatureSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor2Procedure",
+                    new TemperatureSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor2Procedure",
                         "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor2",
                         _dummyRoomM370)
                 },
                 {
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor1",
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor1Procedure"),
-                    new DummyTemperatureSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor1Procedure",
+                    new TemperatureSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor1Procedure",
                         "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TemperatureSensor1",
                         _dummyRoomM370)
                 },
@@ -100,35 +100,49 @@ namespace SmartNode.Factories {
                 {
                     ("http://www.semanticweb.org/ispa/ontologies/2025/instance-model-2/TemperatureSensor1",
                     "http://www.semanticweb.org/ispa/ontologies/2025/instance-model-2/TemperatureSensor1Procedure"),
-                    new DummyTemperatureSensor("http://www.semanticweb.org/ispa/ontologies/2025/instance-model-2/TemperatureSensor1Procedure",
+                    new TemperatureSensor("http://www.semanticweb.org/ispa/ontologies/2025/instance-model-2/TemperatureSensor1Procedure",
                         "http://www.semanticweb.org/ispa/ontologies/2025/instance-model-2/TemperatureSensor1",
                         _dummyRoomM370)
                 },
                 {
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionMeter",
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionMeterProcedure"),
-                    new DummyEnergyConsumptionSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionMeterProcedure",
+                    new EnergyConsumptionSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionMeterProcedure",
                         "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionMeter",
+                        _dummyRoomM370)
+                },
+                {
+                    ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRangeMeter",
+                    "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRangeProcedure"),
+                    new TimeInRangeSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRangeProcedure",
+                        "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRangeMeter",
                         _dummyRoomM370)
                 },
                 {
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionAccumulator",
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionAccumulatorProcedure"),
-                    new DummyEnergyConsumptionAccumulatorSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionAccumulatorProcedure",
+                    new EnergyConsumptionAccumulatorSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionAccumulatorProcedure",
                         "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#EnergyConsumptionAccumulator",
+                        _dummyRoomM370)
+                },
+                {
+                    ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRangeAccumulator",
+                    "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRangeAccumulatedProcedure"),
+                    new TimeInRangeAccumulatorSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRangeAccumulatedProcedure",
+                        "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRangeAccumulator",
                         _dummyRoomM370)
                 },
                 {
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PricePerEnergyAccumulator",
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PricePerEnergyAccumulatorProcedure"),
-                    new DummyPricePerEnergyAccumulatorSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PricePerEnergyAccumulatorProcedure",
+                    new PricePerEnergyAccumulatorSensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PricePerEnergyAccumulatorProcedure",
                         "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PricePerEnergyAccumulator",
                         _dummyRoomM370)
                 },
                 {
                     ("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#HumiditySensor",
                     "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#HumiditySensorProcedure"),
-                    new DummyHumiditySensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#HumiditySensorProcedure",
+                    new HumiditySensor("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#HumiditySensorProcedure",
                         "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#HumiditySensor",
                         _dummyRoomM370)
                 },

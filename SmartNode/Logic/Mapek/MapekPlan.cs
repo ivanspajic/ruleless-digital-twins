@@ -515,7 +515,8 @@ namespace Logic.Mapek
             // Execute the tree of soft sensors in the correct order to ensure all Properties in the simulation's property cache are updated.
             foreach (var softSensorTreeNode in softSensorTreeNodes) {
                 // TODO: review this. It's currently hardcoded to prevent spoiling experimental data.
-                if (softSensorTreeNode.OutputProperty.Equals("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PricePerEnergyAccumulated")) {
+                if (softSensorTreeNode.OutputProperty.Equals("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#PricePerEnergyAccumulated") ||
+                    softSensorTreeNode.OutputProperty.Equals("http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#TimeInRangeAccumulated")) {
                     continue;
                 }
 

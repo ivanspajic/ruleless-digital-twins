@@ -3,6 +3,7 @@ using Logic.Models.MapekModels;
 using Microsoft.Extensions.DependencyInjection;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using VDS.RDF.Query.Optimisation;
 using static Femyou.IModel;
 
 namespace Implementations.SimulatedTwinningTargets
@@ -16,6 +17,7 @@ namespace Implementations.SimulatedTwinningTargets
         private const string HeaterParameterName = "Heater";
         private const string FloorHeatingParameterName = "FloorHeating";
         private const string DehumidifierParameterName = "Dehumidifier";
+        private const string TimeInRangeParameterName = "TimeInRange";
         private const int CycleDurationSeconds = 900;
         private const int SimulationFidelitySeconds = 100;
         
@@ -28,6 +30,8 @@ namespace Implementations.SimulatedTwinningTargets
         private double _energyConsumption = 0.0;
         private double _energyConsumptionAccumulated = 0.0;
         private double _pricePerEnergyAccumulated = 0.0;
+        private double _timeInRange = 0.0;
+        private double _timeInRangeAccumulated = 0.0;
 
         private int _heaterState = 0;
         private int _floorHeatingState = 0;
@@ -59,6 +63,15 @@ namespace Implementations.SimulatedTwinningTargets
 
         public double EnergyConsumption {
             get => _energyConsumption;
+        }
+
+        public double TimeInRange {
+            get => _timeInRange;
+        }
+
+        public double TimeInRangeAccumulated {
+            get => _timeInRangeAccumulated;
+            set => _timeInRangeAccumulated = value;
         }
 
         public double EnergyConsumptionAccumulated {
@@ -127,6 +140,7 @@ namespace Implementations.SimulatedTwinningTargets
             var roomTemperature = _fmuModel.Variables[RoomTemperatureParameterName];
             var roomHumidity = _fmuModel.Variables[RoomHumidityParameterName];
             var energyConsumption = _fmuModel.Variables[EnergyConsumptionParameterName];
+            var timeInRange = _fmuModel.Variables[TimeInRangeParameterName];
             var heaterParameter = _fmuModel.Variables[HeaterParameterName];
             var floorHeatingParameter = _fmuModel.Variables[FloorHeatingParameterName];
             var dehumidifierParameter = _fmuModel.Variables[DehumidifierParameterName];
@@ -163,6 +177,7 @@ namespace Implementations.SimulatedTwinningTargets
             var roomTemperatureOutput = _fmuInstance.ReadReal(roomTemperature).ToArray()[0];
             var roomHumidityOutput = _fmuInstance.ReadReal(roomHumidity).ToArray()[0];
             var energyConsumptionOutput = _fmuInstance.ReadReal(energyConsumption).ToArray()[0];
+            var timeInRangeOutput = _fmuInstance.ReadReal(timeInRange).ToArray()[0];
 
             // Randomize the values to simulate a "real" environment. The randomization is seeded, so running this simulation with the same starting values
             // should produce deterministic outputs.
@@ -174,8 +189,10 @@ namespace Implementations.SimulatedTwinningTargets
             _roomHumidity = roomHumidityOutput + roomHumidityDeviation;
             // Set this for soft sensors depending on the calculation.
             _energyConsumption = energyConsumptionOutput;
+            _timeInRange = timeInRangeOutput;
             // Accumulate this for experimental data gathering.
             _energyConsumptionAccumulated = _energyConsumptionAccumulated + _energyConsumption;
+            _timeInRangeAccumulated = _timeInRangeAccumulated + _timeInRange;
             
             // PURRRRRRRRRRRGEEEEEE!!!
             _fmuInstance.Dispose();

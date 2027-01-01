@@ -3,10 +3,10 @@ using Logic.TTComponentInterfaces;
 using System.Globalization;
 
 namespace Implementations.Sensors.RoomM370 {
-    public class DummyPricePerEnergyAccumulatorSensor : ISensor {
+    public class PricePerEnergyAccumulatorSensor : ISensor {
         private readonly DummyRoomM370 _dummyRoomM370;
 
-        public DummyPricePerEnergyAccumulatorSensor(string sensorName, string procedureName, DummyRoomM370 dummyRoomM370) {
+        public PricePerEnergyAccumulatorSensor(string sensorName, string procedureName, DummyRoomM370 dummyRoomM370) {
             SensorName = sensorName;
             ProcedureName = procedureName;
             _dummyRoomM370 = dummyRoomM370;

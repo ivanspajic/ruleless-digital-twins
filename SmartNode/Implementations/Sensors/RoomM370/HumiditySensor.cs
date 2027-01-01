@@ -3,11 +3,11 @@ using Logic.TTComponentInterfaces;
 
 namespace Implementations.Sensors.RoomM370
 {
-    public class DummyEnergyConsumptionSensor : ISensor
+    public class HumiditySensor : ISensor
     {
         private readonly DummyRoomM370 _dummyRoomM370;
 
-        public DummyEnergyConsumptionSensor(string sensorName, string procedureName, DummyRoomM370 dummyRoomM370)
+        public HumiditySensor(string sensorName, string procedureName, DummyRoomM370 dummyRoomM370)
         {
             SensorName = sensorName;
             ProcedureName = procedureName;
@@ -20,7 +20,7 @@ namespace Implementations.Sensors.RoomM370
 
         public async Task<object> ObservePropertyValue(params object[] inputProperties)
         {
-            return _dummyRoomM370.EnergyConsumption;
+            return _dummyRoomM370.RoomHumidity;
         }
     }
 }

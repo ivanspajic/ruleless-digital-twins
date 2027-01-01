@@ -398,7 +398,7 @@ namespace TestProject {
                 SleepyTimeMilliseconds = 0,
                 UseDecisionLagMitigation = false,
                 UseEuclid = false,
-                UseRulelessMethod = true,
+                Planner = "ruleless",
                 UseCaseBasedFunctionality = true,
                 LookAheadMapekCycles = 2,
                 MaximumMapekRounds = 2,
@@ -426,7 +426,7 @@ namespace TestProject {
             serviceProviderMock.Add<IMapekKnowledge>(mapekKnowledgeMock);
             serviceProviderMock.Add<IMapekMonitor>(mapekMonitorMock);
             serviceProviderMock.Add<IMapekPlan>(mapekPlanMock);
-            serviceProviderMock.Add<IBangBangPlanner>(mapekBangBangPlanner);
+            serviceProviderMock.Add<IRuleBasedPlanner>(mapekBangBangPlanner);
             serviceProviderMock.Add<IMapekExecute>(mapekExecuteMock);
             var mapekManager = new MapekManager(serviceProviderMock);
 

@@ -22,6 +22,6 @@
 
         public bool UseDecisionLagMitigation { get; set; }
 
-        public bool UseRulelessMethod { get; set; }
+        public string? Planner { get; set; }
     }
 }

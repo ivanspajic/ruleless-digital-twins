@@ -24,7 +24,7 @@ namespace Logic.Mapek {
         private readonly IMapekExecute _mapekExecute;
         private readonly IMapekKnowledge _mapekKnowledge;
         private readonly ICaseRepository _caseRepository;
-        private readonly IBangBangPlanner _bangBangPlanner;
+        private readonly IRuleBasedPlanner _ruleBasedPlanner;
 
         private bool _isLoopActive = false;
         private bool _bufferedDecisionUsed = false;
@@ -39,7 +39,7 @@ namespace Logic.Mapek {
             _mapekExecute = serviceProvider.GetRequiredService<IMapekExecute>();
             _mapekKnowledge = serviceProvider.GetRequiredService<IMapekKnowledge>();
             _caseRepository = serviceProvider.GetRequiredService<ICaseRepository>();
-            _bangBangPlanner = serviceProvider.GetRequiredService<IBangBangPlanner>();
+            _ruleBasedPlanner = serviceProvider.GetRequiredService<IRuleBasedPlanner>();
         }
 
         public async Task StartLoop() {
@@ -52,7 +52,7 @@ namespace Logic.Mapek {
         }
 
         private async Task RunMapekLoop() {
-            _logger.LogInformation("Starting the MAPE-K loop. (maxRounds= {maxRound})", _coordinatorSettings.MaximumMapekRounds);
+            _logger.LogInformation("Starting the MAPE-K loop. (maxRounds = {maxRound})", _coordinatorSettings.MaximumMapekRounds);
 
             var currentMapekCycle = 0;
             Simulation simulationToExecute = null!;
@@ -80,7 +80,7 @@ namespace Logic.Mapek {
                 // TODO: Consider using the strategy pattern here. How do we make the Manager agnostic to the type of planner it should use? We should probably not have multi-cycle
                 // simulation logic be outside the planner. This would allow us to simply return the simulation as required. The planner should probably decide on its own whether it
                 // has something buffered based on the conditions observed.
-                if (_coordinatorSettings.UseRulelessMethod) {
+                if (_coordinatorSettings!.Planner!.Equals("ruleless")) {
                     // Check for previously constructed simulation paths to pick the next simulation configuration to execute. If case-based functionality is enabled, check for preexisting
                     // cases and save new ones when applicable. For simplicity, the look-ahead approach and the case-based functionality effectively keep state based on the configuration at
                     // the time of making a sequence of simulations/cases to execute. This means if settings values are changed midway through a full simulation path execution (e.g., 2/4),
@@ -93,8 +93,7 @@ namespace Logic.Mapek {
                         currentOptimalSimulationPath,
                         currentMapekCycle);
                 } else {
-                    // Keeping it simple with a classic bang-bang controller.
-                    simulationToExecute = _bangBangPlanner.Plan(cache);
+                    simulationToExecute = _ruleBasedPlanner.Plan(cache);
                 }
 
                 // Execute - Execute the Actuators with the appropriate ActuatorStates and/or adjust the values of ReconfigurableParameters.

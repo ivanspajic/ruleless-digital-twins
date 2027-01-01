@@ -1,7 +1,7 @@
 ﻿using Logic.Models.MapekModels;
 
 namespace Logic.Mapek {
-    public interface IBangBangPlanner {
+    public interface IRuleBasedPlanner {
         public Simulation Plan(Cache cache);
     }
 }

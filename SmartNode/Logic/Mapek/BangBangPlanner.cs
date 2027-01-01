@@ -4,8 +4,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Logic.Mapek {
-    public class BangBangPlanner : IBangBangPlanner {
-        private readonly ILogger<IBangBangPlanner> _logger;
+    public class BangBangPlanner : IRuleBasedPlanner {
+        private readonly ILogger<BangBangPlanner> _logger;
 
         // Hard-coded OptimalConditions bounds help avoid unnecessary ontological expression complexity. These reflect the same OptimalConditions present in the M370
         // instance model and are enough for this proof of concept.
@@ -21,7 +21,7 @@ namespace Logic.Mapek {
         private const string RoomHumidityName = "http://www.semanticweb.org/ivans/ontologies/2025/instance-model-1#RoomHumidity";
 
         public BangBangPlanner(IServiceProvider serviceProvider) {
-            _logger = serviceProvider.GetRequiredService<ILogger<IBangBangPlanner>>();
+            _logger = serviceProvider.GetRequiredService<ILogger<BangBangPlanner>>();
         }
 
         public Simulation Plan(Cache cache) {

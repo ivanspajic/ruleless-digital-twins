@@ -22,6 +22,9 @@ namespace TestProject {
             Debug.WriteLine("Running bang-bang.");
             await Run_BangBang_30_Cycles(snapshotFilename, seed);
 
+            Debug.WriteLine("Running price-aware, rule-based controller.");
+            await Run_PriceAwareRules_30_Cycles(snapshotFilename, seed);
+
             Debug.WriteLine("Running core 1 ahead 100 cycles CB on.");
             await Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_1_5(snapshotFilename, seed);
             await Run_Ruleless_Core_1_Ahead_100_Cycles_Cb_On_Fuzziness_1(snapshotFilename, seed);
@@ -67,7 +70,9 @@ namespace TestProject {
             await Run_Ruleless_Reactive_3_Ahead_30_Cycles_Fuzziness_1(snapshotFilename, seed);
             await Run_Ruleless_Reactive_3_Ahead_30_Cycles_Fuzziness_2(snapshotFilename, seed);
 
-            // TODO: add reactive 4 ahead 30 cycles here.
+            Debug.WriteLine("Running reactive 4 ahead 30 cycles.");
+            await Run_Ruleless_Reactive_4_Ahead_30_Cycles_Fuzziness_1(snapshotFilename, seed);
+            await Run_Ruleless_Reactive_4_Ahead_30_Cycles_Fuzziness_2(snapshotFilename, seed);
         }
 
         [Theory(Explicit = true)]
@@ -75,6 +80,24 @@ namespace TestProject {
         public async Task Run_BangBang_30_Cycles(string snapshotFilename, int seed) {
             try {    
                 var configurationFile = "appsettings-bang-bang-30-cycles.json";
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
+
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
+        }
+
+        [Theory(Explicit = true)]
+        [ClassData(typeof(ValidationExperimentData))]
+        public async Task Run_PriceAwareRules_30_Cycles(string snapshotFilename, int seed) {
+            try {
+                var configurationFile = "appsettings-price-aware-rules-30-cycles.json";
 
                 using var host = SetupAndGetHost(configurationFile);
                 var manager = host.Services.GetRequiredService<IMapekManager>();
@@ -538,7 +561,41 @@ namespace TestProject {
             }
         }
 
-        // TODO: add 4-ahead reactive mode here.
+        [Theory(Explicit = true)]
+        [ClassData(typeof(ValidationExperimentData))]
+        public async Task Run_Ruleless_Reactive_4_Ahead_30_Cycles_Fuzziness_1(string snapshotFilename, int seed) {
+            try {
+                var configurationFile = "appsettings-ruleless-reactive-4-ahead-30-cycles-fuzziness-1.json";
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
+
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
+        }
+
+        [Theory(Explicit = true)]
+        [ClassData(typeof(ValidationExperimentData))]
+        public async Task Run_Ruleless_Reactive_4_Ahead_30_Cycles_Fuzziness_2(string snapshotFilename, int seed) {
+            try {
+                var configurationFile = "appsettings-ruleless-reactive-4-ahead-30-cycles-fuzziness-2.json";
+
+                using var host = SetupAndGetHost(configurationFile);
+                var manager = host.Services.GetRequiredService<IMapekManager>();
+
+                await manager.StartLoop();
+            } catch (Exception exception) {
+                Debug.WriteLine(exception.Message);
+                Debug.WriteLine(exception.InnerException?.Message);
+
+                throw;
+            }
+        }
 
         private IHost SetupAndGetHost(string configurationFile) {
             var appSettings = Path.Combine("Properties", configurationFile);

@@ -40,6 +40,7 @@ namespace Logic.Mapek {
             // TODO: figure out the actual rules. If we base our rules on subjective price levels (low, medium, high), it only seems fair to do the
             // same based on how much an OC is violated.
 
+
             var simulation = new Simulation(cache.PropertyCache) {
                 Actions = new List<Models.OntologicalModels.Action>() {
                     new ActuationAction {
